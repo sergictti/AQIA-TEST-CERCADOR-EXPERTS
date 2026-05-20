@@ -1,0 +1,28 @@
+resources:
+  jobs:
+
+    job_ingest_evaluation_dataset:
+
+      name: "[Cercador Experts] Ingesta del dataset d'avaluació"
+
+      # run_as:
+      #   service_principal_name: ${var.ownerCreation}
+
+      max_concurrent_runs: 1
+
+      queue:
+        enabled: true
+
+      tasks:
+
+        # ----------------------------------------
+        # Evaluation data
+        # ----------------------------------------
+        - task_key: ingest_evaluation_data
+          notebook_task:
+            notebook_path: ../src/data_pipelines/data_pipeline_evaluation/ingest_dataset_evaluation.ipynb
+
+            base_parameters:
+              catalog: ${var.catalog}
+              schema_gld: ${var.schema_gld}
+              table_name_eval_dataset: ${var.table_name_eval_dataset}

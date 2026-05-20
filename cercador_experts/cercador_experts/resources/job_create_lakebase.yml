@@ -1,0 +1,16 @@
+resources:
+  jobs:
+    job_create_LakeBase:
+      name: "[Cercador Experts] Creació de la Lakebase"
+      # run_as:
+      #   service_principal_name: ${var.ownerProcesor}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tasks:
+        - task_key: CreateLakeBase
+          notebook_task:
+            notebook_path: ../src/agent/create_agent/responses_agent/create_lakebase.ipynb
+            base_parameters:
+              lake_base_name: ${var.lake_base_name}
+              finops_tag: ${var.finops_project}

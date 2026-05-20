@@ -1,0 +1,18 @@
+resources:
+  apps:
+    app_feedback:
+      name: "[Cercador Experts] App Feedback"
+      description: "Aplicació web per recollir feedback dels usuaris (thumbs up/down) i registrar-lo a MLflow Traces."
+
+      source_code_path: ../src/app_feedback
+
+      config:
+        command:
+          - "python"
+          - "app.py"
+
+      resources:
+        - name: serving-endpoint
+          serving_endpoint:
+            name: ${var.serving_endpoint_name}
+            permission: CAN_QUERY

@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    job_data_pipeline_data:
+
+      name: "[Cercador Experts] Pipeline de dades Excel"
+
+      # run_as:
+      #   service_principal_name: ${var.ownerCreation}
+
+      max_concurrent_runs: 1
+
+      queue:
+        enabled: true
+
+
+      tasks:
+
+        # ----------------------------------------
+        # Ingesta directa Excel → Gold + Vector Index
+        # ----------------------------------------
+        - task_key: ingest_excel_experts
+
+          notebook_task:
+
+            notebook_path: ../src/data_pipelines/data_pipeline_excel/ingest_excel_rols.ipynb
+
+            base_parameters:
+
+              catalog: ${var.catalog}
+              schema_gld: ${var.schema_gld}
+              table_index_name: ${var.table_index_name_docs}
+              vector_search_endpoint: ${var.vector_search_endpoint}
+              embedding_model: ${var.embedding_model}

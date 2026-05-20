@@ -1,0 +1,151 @@
+bundle:
+  name: cercador_experts
+
+include:
+  - resources/*.yml
+
+
+# ---------------------------------------------------------
+# 1. Variables (Schema definition)
+# ---------------------------------------------------------
+variables:
+  # -------------------------
+  # Environment
+  # -------------------------
+  environment:
+    description: "Deployment environment name"
+
+  # -------------------------
+  # Unity Catalog
+  # -------------------------
+  catalog:
+    description: "Catalog"
+
+  schema:
+    description: "Schema (únic, sense separació per capes)"
+    default: rag_cercador_experts
+
+
+  # -------------------------
+  # Embeddings / Vector Search
+  # -------------------------
+  embedding_model:
+    description: "Embedding model endpoint available in Databricks"
+    default: databricks-gte-large-en
+
+  vector_search_endpoint:
+    description: "Vector Search endpoint"
+    default: vs-cercador-experts-sp
+
+
+  # -------------------------
+  # Taules i índexs d'experts
+  # -------------------------
+  table_name_main:
+    description: "Name of the main table"
+    default: "experts_table"
+
+  table_index_name_main:
+    description: "Name of the main vector index"
+    default: "experts_index"
+
+
+  # -------------------------
+  # Emmagatzematge de dades d'experts
+  # -------------------------
+  volume_docs:
+    description: "Volume where expert data is stored"
+    default: "documents"
+
+  table_name_docs:
+    description: "Name of the experts table"
+    default: "experts_table"
+
+  table_index_name_docs:
+    description: "Vector index for experts"
+    default: "experts_index"
+
+  data_folder:
+    description: "Folder where the Excel data file is stored"
+    default: "rols_experts"
+
+
+  # -------------------------
+  # LLM configuration
+  # -------------------------
+  llm_endpoint_model_name:
+    description: "LLM model to use for the agent"
+    default: "databricks-gpt-oss-120b"
+
+
+  # -------------------------
+  # Experiment paths
+  # -------------------------
+  experiment_deploy_path:
+    description: "Experiment path for deployment"
+    default: "/Shared/[Cercador Experts] Experiment deployment"
+
+  experiment_evaluation_path:
+    description: "Experiment path for evaluation"
+    default: "/Shared/[Cercador Experts] Experiment evaluation"
+
+  # -------------------------
+  # Evaluation dataset
+  # -------------------------
+  table_name_eval_dataset:
+    description: "Name of the evaluation table"
+    default: "eval_dataset_experts"
+
+  # -------------------------
+  # Lakebase (NO DISPONIBLE en aquest workspace)
+  # -------------------------
+  # lake_base_name:
+  #   description: "Lakebase cluster name"
+  #   default: "cercador-experts-cluster"
+
+
+  # -------------------------
+  # Model configuration
+  # -------------------------
+  model_name:
+    description: "Registered model name"
+    default: "cercador_experts_model"
+
+  model_version:
+    description: "Model version"
+    default: "1"
+
+
+  # -------------------------
+  # FinOps
+  # -------------------------
+  finops_project:
+    description: "FinOps tag for project"
+    default: "fake_tag"
+
+  # -------------------------
+  # Serving Endpoint
+  # -------------------------
+  serving_endpoint_name:
+    description: "Serving endpoint name"
+    default: "cercador-experts-endpoint"
+
+
+# ---------------------------------------------------------
+# 2. Environment configuration
+# ---------------------------------------------------------
+targets:
+
+  dev:
+    default: true
+    mode: development
+
+    workspace:
+      host: https://adb-4422999626445761.1.azuredatabricks.net/
+
+    run_as:
+      user_name: ${workspace.current_user.userName}   # TO DO: Canviar per Service Principal
+
+    variables:
+      environment: dev
+      catalog: "dts_ctti_pre"

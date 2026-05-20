@@ -1,0 +1,9 @@
+{
+    "ITSM_SERVICE": "",
+    "ITSM_CLASS": "Normal",
+    "ITSM_TYPE_AFFECTATION": "TALL DE SERVEI",
+    "ITSM_AFFECTATION": "Cambio por modificación de funcionalidad",
+    "ITSM_IMPACT": "4-Minor/Localized",
+    "ITSM_TIER3": "VULNERABILITAT",
+    "ITSM_PRIORITY": "4-Low"
+}

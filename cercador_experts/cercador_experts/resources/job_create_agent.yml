@@ -1,0 +1,72 @@
+resources:
+  jobs:
+    job_create_agent:
+      name: "[Cercador Experts] Creació de l'agent"
+
+      # run_as:
+      #   service_principal_name: ${var.ownerProcesor}
+
+      max_concurrent_runs: 1
+
+      queue:
+        enabled: true
+
+
+      # ---------------------------------------------------------
+      # Job parameters
+      # ---------------------------------------------------------
+      parameters:
+
+        - name: model_name
+          default: ${var.model_name}
+
+        - name: model_version
+          default: ${var.model_version}
+
+        - name: lake_base_name
+          default: ${var.lake_base_name}
+
+      # ---------------------------------------------------------
+      # Tasks
+      # ---------------------------------------------------------
+      tasks:
+
+        - task_key: CreateAgent
+
+          notebook_task:
+
+            notebook_path: ../src/agent/create_agent/responses_agent/create_agent.ipynb
+            
+            base_parameters:
+              # -------------------------
+              # Core environment
+              # -------------------------
+              catalog: ${var.catalog}
+              schema_gld: ${var.schema_gld}
+
+              # -------------------------
+              # MLflow
+              # -------------------------
+              model_name: "{{job.parameters.model_name}}"
+              model_version: "{{job.parameters.model_version}}"
+
+              experiment_path: ${var.experiment_evaluation_path}
+
+              # -------------------------
+              # LLM configuration
+              # -------------------------
+              llm_endpoint_model_name: ${var.llm_endpoint_model_name}
+              # -------------------------
+              # Lakebase / Memory
+              # -------------------------
+              lake_base_name: "{{job.parameters.lake_base_name}}"
+
+              # -------------------------
+              # RAG tools (vector indexes)
+              # -------------------------
+              rag_index_docs: "${var.catalog}.${var.schema_gld}.${var.table_index_name_docs}"
+
+              # -------------------------
+              # FinOps
+              # -------------------------
+              finops_tag: ${var.finops_project}

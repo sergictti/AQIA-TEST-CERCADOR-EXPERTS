@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    job_evaluate:
+      name: "[Cercador Experts] Avaluació i aprovació"
+      # run_as:
+      #   service_principal_name: ${var.ownerProcesor}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      parameters:
+        - name: model_name
+          default: ${var.model_name}
+        - name: model_version
+          default: ${var.model_version}
+
+      tasks:
+
+        # -------------------------------------------------
+        # 1) Evaluation
+        # -------------------------------------------------
+        - task_key: Evaluation
+          notebook_task:
+            notebook_path: ../src/agent/evaluate_deploy/evaluation.ipynb
+            base_parameters:
+              catalog: ${var.catalog}
+              schema_gld: ${var.schema_gld}
+              table_name_eval_dataset: ${var.table_name_eval_dataset}
+              experiment_path: ${var.experiment_evaluation_path}
+              model_name: "{{job.parameters.model_name}}"
+              model_version: "{{job.parameters.model_version}}"
+              run_name: "Avaluació"
+              judge_llm_endpoint_name: "databricks:/databricks-meta-llama-3-1-8b-instruct"
+              dataset_eval_limit: "30"
+              time_sleep: "2"
+              finops_tag: ${var.finops_project}

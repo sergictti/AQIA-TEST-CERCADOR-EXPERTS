@@ -1,0 +1,43 @@
+resources:
+  jobs:
+    job_deploy:
+      name: "[Cercador Experts] Desplegament"
+      # run_as:
+      #   service_principal_name: ${var.ownerCreation}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+
+      parameters:
+        - name: serving_endpoint_name
+          default: ${var.serving_endpoint_name}
+        - name: model_name
+          default: ${var.model_name}
+        - name: model_version
+          default: ${var.model_version}
+
+      tasks:
+        # -------------------------------------------------
+        # Deployment
+        # -------------------------------------------------
+        - task_key: Deployment
+          notebook_task:
+            notebook_path: ../src/agent/evaluate_deploy/deployment.ipynb
+            base_parameters:
+
+              # --- Environment ---
+              catalog: ${var.catalog}
+              schema_gld: ${var.schema_gld}
+
+              # --- Model ---
+              model_name: "{{job.parameters.model_name}}"
+              model_version: "{{job.parameters.model_version}}"
+
+              # --- Serving endpoint ---
+              serving_endpoint_name: "{{job.parameters.serving_endpoint_name}}"
+
+              # --- Experiment ---
+              experiment_deploy_path: ${var.experiment_deploy_path}
+
+              # --- FinOps ---
+              finops_tag: ${var.finops_project}

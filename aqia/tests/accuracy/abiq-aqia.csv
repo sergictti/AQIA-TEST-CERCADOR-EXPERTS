@@ -1,0 +1,26 @@
+﻿PREGUNTA;RESPOSTA ESPERADA
+Quina és la qualitat global mitjana del darrer semestre?;La qualitat global mitjana del 2n semestre de 2025 és del 64,79%. Això suposa una millora de 0,97 punts percentuals respecte al semestre anterior (63,82% al 1r semestre de 2025).
+Quin és l'eix amb pitjor puntuació?;L'eix amb la puntuació més baixa al 2n semestre de 2025 és l'Eix 7 — Grau d'automatització, amb una mitjana del 36,09%. El segueix l'Eix 8 — Obsolescència (38,15%) i l'Eix 12 — Accessibilitat (39,38%).
+Quines són les 3 millors aplicacions del darrer semestre?;"Les aplicacions amb millor qualitat global al 2n semestre de 2025 són:
+
+HES - Sincronització amb ECAP (codi 3981) — 100,00%
+HES - Planificat Administratiu (codi 3981) — 99,09%
+HES - Al·lèrgies i Reaccions Adverses (codi 3981) — 99,09%
+Totes pertanyen al Departament de Salut."
+Quin lot de manteniment té la millor qualitat mitjana?;El lot amb millor qualitat global mitjana al 2n semestre de 2025 és AM01_23 amb un 87,25% (97 aplicacions). El segueixen AM19_23 (84,54%) i AM18_23 (83,39%). El lot amb pitjor puntuació és AM14_23 amb un 27,13%.
+Quants plans d'acció hi ha actius i quin és el seu estat?;"Hi ha un total de 103 plans d'acció. La distribució per estat és:
+
+Nou: 78 plans
+En Progrés: 15 plans
+Resolt: 10 plans
+La taxa de resolució actual és del 9,7%."
+Quin eix de qualitat té més plans d'acció associats?;L'Eix 5 — Execucions és el que té més plans d'acció vinculats, amb 34 plans. El segueixen l'Eix 4 — Compliment normatives (28 plans) i els Eixos 6 i 7 empatats amb 23 plans cadascun.
+"
+Quantes aplicacions superen el 80% de qualitat global?";Al 2n semestre de 2025, 892 aplicacions de les 2.667 avaluades superen el 80% de qualitat global, cosa que representa el 33,4% del total.
+Quin departament té la millor qualitat mitjana i quin la pitjor?;"Millor: Departament de Justícia i Qualitat Democràtica amb un 84,51%
+Pitjor: Departament de Salut amb un 43,81%
+Cal tenir en compte que el Departament de Salut gestiona un volum molt gran d'aplicacions, moltes d'elles amb components legacy."
+;
+;
+;
+;

@@ -1,0 +1,6 @@
+resources:
+  experiments:
+    experiment-deploy-cercador-experts:
+      name: ${var.experiment_deploy_path}
+    experiment-evaluation-cercador-experts:
+      name: ${var.experiment_evaluation_path}
